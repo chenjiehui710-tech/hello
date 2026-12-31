@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f3ef">
+<title>AI SIGNAL — 人工智能资讯简报</title>
+<style>
+:root{--paper:#f4f3ef;--ink:#171717;--muted:#73716d;--line:#d9d7d0;--soft:#e9e7e1;--white:#fbfaf7;--accent:#c9ff54;--serif:"Iowan Old Style","Baskerville","Songti SC",serif;--sans:Inter,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:1380px;margin:auto;padding:0 48px}
+.topline{height:43px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;color:var(--ink)}.mark{width:17px;height:17px;border:1px solid var(--ink);border-radius:50%;position:relative}.mark:after{content:"";position:absolute;width:5px;height:5px;background:var(--ink);border-radius:50%;left:5px;top:5px}
+header{padding:67px 0 40px;display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:end}
+.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--muted);text-transform:uppercase;margin-bottom:17px}
+h1{font:500 clamp(58px,8.8vw,119px)/.82 var(--serif);letter-spacing:-.075em;margin:0 0 23px}.h1sub{font-size:clamp(18px,2vw,25px);font-weight:400;letter-spacing:-.04em}
+.intro{max-width:570px;font-size:14px;line-height:1.85;color:#5e5c58;margin:0}
+.digest-card{background:var(--ink);color:var(--paper);padding:23px 24px 19px;min-height:184px;display:flex;flex-direction:column;justify-content:space-between}
+.digest-card .label{font-size:9px;letter-spacing:.2em;color:#a8a59e;text-transform:uppercase}.digest-card strong{font:400 47px/.95 var(--serif);letter-spacing:-.06em}.digest-card p{font-size:11px;line-height:1.6;color:#aaa7a0;margin:0}
+.marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:13px 0;margin-bottom:48px;font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#222;margin-right:8px;box-shadow:0 0 0 3px #2222}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-head h2{font:400 32px/1 var(--serif);letter-spacing:-.04em;margin:0}.section-meta{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 19px}.filter{border:1px solid var(--line);background:transparent;padding:9px 13px;border-radius:999px;color:#686660;font-size:10px;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.news{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:115px minmax(0,1fr) 210px;gap:29px;padding:27px 0 29px;border-bottom:1px solid var(--line);transition:padding .25s}
+.item:hover{padding-left:9px;padding-right:9px;background:linear-gradient(90deg,transparent,var(--white) 10%,var(--white) 90%,transparent)}
+.date{font:400 23px/1 var(--serif);letter-spacing:-.04em}.date small{display:block;font:10px/1.4 var(--sans);letter-spacing:.12em;color:var(--muted);margin-top:7px;text-transform:uppercase}
+.main{min-width:0}.tags{display:flex;align-items:center;gap:7px;margin:0 0 10px}.tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--line);color:#5c5a55}.verified{border-color:#a5b67f;color:#526230;background:#eaf0dc}
+.item h3{font:500 clamp(21px,2.1vw,28px)/1.24 var(--serif);letter-spacing:-.035em;margin:0 0 11px}.item h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.copy{font-size:12px;line-height:1.8;color:#65625d;max-width:770px}.copy p{margin:0 0 7px}.copy b{font-weight:600;color:#292825}.source{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}.source-label{font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#929089}.source a{font-size:11px;line-height:1.55;font-weight:600}.source a:hover{text-decoration:underline}.source .check{font-size:9px;line-height:1.5;color:#74716a}
+.empty{display:none;padding:42px 0;color:var(--muted);font-size:13px}
+.coverage{margin-top:74px;padding:26px 0 32px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.coverage-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}.coverage h2{font:400 30px var(--serif);letter-spacing:-.04em;margin:0}.coverage p{font-size:11px;color:var(--muted);margin:0}
+.channels{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.channel{min-height:92px;padding:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.channel strong{font-size:12px;font-weight:600}.status{font-size:9px;letter-spacing:.06em;color:#677048}.status.pending{color:#8b6a3a}
+.method{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin:60px 0 70px}.method h2{font:400 30px var(--serif);letter-spacing:-.04em;margin:0}.method p{font-size:12px;line-height:1.9;color:#66635d;margin:0;max-width:720px}
+footer{border-top:1px solid var(--ink);padding:17px 0 25px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.1em;color:#77746e;text-transform:uppercase}
+@media(max-width:760px){.wrap{padding:0 21px}.topline{font-size:8px}header{grid-template-columns:1fr;padding:48px 0 32px;gap:28px}.digest-card{min-height:140px}.marquee{margin-bottom:35px;font-size:8px}.item{grid-template-columns:72px minmax(0,1fr);gap:13px;padding:23px 0}.date{font-size:18px}.source{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:11px 0 0;gap:6px}.source .check{display:none}.channels{grid-template-columns:repeat(2,1fr)}.coverage-head{display:block}.coverage-head p{margin-top:8px}.method{grid-template-columns:1fr;gap:12px;margin:45px 0}.section-head h2{font-size:27px}.section-meta{font-size:8px}footer{font-size:8px;gap:15px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><div class="brand"><span class="mark"></span> AI SIGNAL / INTELLIGENCE BRIEF</div><div>VOL. 01 &nbsp;·&nbsp; 31 DEC 2026</div></div>
+  <header>
+    <div>
+      <div class="eyebrow">The signal, beyond the noise&nbsp; / &nbsp;No. 001</div>
+      <h1>AI<br>BRIEF<span style="font-size:.22em;vertical-align:top;letter-spacing:0;margin-left:10px">/ 01</span></h1>
+      <div class="h1sub">人工智能资讯 · 每日精选</div>
+      <p class="intro">从一手公开渠道出发，追踪模型、产品与产业变化。每条内容保留发布时间、背景脉络与原始来源；未经原文核验的信息，不进入精选。</p>
+    </div>
+    <aside class="digest-card"><div class="label">Verified signals / 过去 30 天</div><strong>07</strong><p>条目经过来源核查<br>更新于 2026.12.31 · UTC</p></aside>
+  </header>
+  <div class="marquee"><div><span class="pulse"></span>公开来源 · 原文核验 · 时间排序</div><div>RESEARCH / PRODUCT / POLICY / INDUSTRY</div></div>
+  <section>
+    <div class="section-head"><h2>本期精选</h2><div class="section-meta">按发布时间倒序 &nbsp; / &nbsp; 07 STORIES</div></div>
+    <nav class="controls" aria-label="按来源筛选">
+      <button class="filter active" data-filter="all">全部 07</button>
+      <button class="filter" data-filter="中国">中国公司</button>
+      <button class="filter" data-filter="海外">海外公司</button>
+      <button class="filter" data-filter="产品">产品与模型</button>
+      <button class="filter" data-filter="治理">安全与治理</button>
+    </nav>
+    <div class="news" id="news">
+      <article class="item" data-tags="中国 产品">
+        <div class="date">12.30<small>2026 / BAIDU</small></div>
+        <div class="main"><div class="tags"><span class="tag">百度智能云</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://cloud.baidu.com/support/news?action=detail&amp;id=3294" target="_blank" rel="noreferrer">百度智能云接入 Unlimited-OCR-2-Max，面向复杂长文档解析升级</a></h3>
+          <div class="copy"><p><b>背景</b>：企业文档解析的难点正从识字转向结构还原，尤其是跨页表格、多栏论文和复杂单据。</p><p><b>内容</b>：百度称新版在参数量不变下提升单页解析与长文档理解，平均推理时间由 2.17 秒降至 0.91 秒；产品文还披露其自建评测集成绩。性能数字为厂商自述，页面不视为独立基准。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://cloud.baidu.com/support/news?action=detail&amp;id=3294" target="_blank" rel="noreferrer">百度智能云 · 官方产品新闻</a></div><div class="check">发布：2026.12.30<br>核验：官方新闻页与 API 文档</div></div>
+      </article>
+      <article class="item" data-tags="海外 产品">
+        <div class="date">12.29<small>2026 / GOOGLE</small></div>
+        <div class="main"><div class="tags"><span class="tag">Google</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" target="_blank" rel="noreferrer">Google 年末 AI 更新：智能体、研究笔记与创作工具加速进入产品</a></h3>
+          <div class="copy"><p><b>背景</b>：Google 将 AI 能力扩展到搜索、办公、创作和科研工作流，重点转向可执行的连续任务。</p><p><b>内容</b>：12 月更新汇总介绍 Gemini agent、Chrome skills、Gemini Notebook 改进及 Flow 视频创作等功能。文中“幻觉减少 93%”等指标来自 Google 自述，需结合其测试口径理解。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" target="_blank" rel="noreferrer">Google Blog · AI 更新汇总</a></div><div class="check">发布：2026.12 月度汇总<br>核验：Google 官方博客</div></div>
+      </article>
+      <article class="item" data-tags="海外 产品">
+        <div class="date">12.22<small>2026 / OPENAI</small></div>
+        <div class="main"><div class="tags"><span class="tag">OpenAI</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://openai.com/news/product-releases/?display=list" target="_blank" rel="noreferrer">OpenAI 推出面向金融服务的 ChatGPT 方案</a></h3>
+          <div class="copy"><p><b>背景</b>：金融从业者需要把研究、筛查与日常分析放在同一工作界面，同时保留专业判断和合规流程。</p><p><b>内容</b>：OpenAI 新闻页于 12 月 22 日列出 ChatGPT for Financial Services，介绍更强金融推理、金融搜索、公司筛查工具及扩展数据能力。页面将其定位为金融工作流产品更新。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://openai.com/news/product-releases/?display=list" target="_blank" rel="noreferrer">OpenAI · Product News</a></div><div class="check">发布：2026.12.22<br>核验：OpenAI 官方新闻页</div></div>
+      </article>
+      <article class="item" data-tags="海外 产品">
+        <div class="date">12.21<small>2026 / ANTHROPIC</small></div>
+        <div class="main"><div class="tags"><span class="tag">Anthropic</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noreferrer">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6</a></h3>
+          <div class="copy"><p><b>背景</b>：模型厂商持续将能力提升落到编码、知识工作和视觉交互等高频任务中。</p><p><b>内容</b>：Anthropic 公告页称 Opus 5.6 面向复杂编码、知识工作和交互式 artifacts，Sonnet 5.6 面向日常报告、审阅与修复任务。能力描述来自厂商公告，尚未在此独立评测。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noreferrer">Anthropic · Announcements</a></div><div class="check">发布：2026.12.21<br>核验：Anthropic 官方公告页</div></div>
+      </article>
+      <article class="item" data-tags="中国 产品">
+        <div class="date">12.24<small>2026 / TENCENT</small></div>
+        <div class="main"><div class="tags"><span class="tag">腾讯混元</span><span class="tag verified">双来源复核</span></div>
+          <h3><a href="https://hy.tencent.com/model/hy-model/update-log" target="_blank" rel="noreferrer">混元 Hy4.1 flash 发布，强化办公任务与电脑操作</a></h3>
+          <div class="copy"><p><b>背景</b>：轻量模型竞争聚焦日常任务吞吐、推理成本和 Agent 执行能力。</p><p><b>内容</b>：腾讯混元更新日志记录 Hy4.1 flash 于 12 月 24 日更新，强调办公、前端和电脑操作提升，并保持 Hy4 flash 定价。WorkBuddy 的 OSWorld 成绩是厂商披露数据。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://hy.tencent.com/model/hy-model/update-log" target="_blank" rel="noreferrer">腾讯混元官方更新日志</a></div><div class="check">发布：2026.12.24<br>复核：混元更新日志 + 腾讯云开发者文章</div></div>
+      </article>
+      <article class="item" data-tags="海外 治理">
+        <div class="date">12.08<small>2026 / MICROSOFT</small></div>
+        <div class="main"><div class="tags"><span class="tag">Microsoft</span><span class="tag">安全治理</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noreferrer">微软高管呼吁加强前沿 AI 安全与云端风险治理</a></h3>
+          <div class="copy"><p><b>背景</b>：随着 AI 被用于更复杂的网络任务，企业与公共部门面临模型滥用、基础设施暴露和治理滞后的压力。</p><p><b>内容</b>：微软总裁 Brad Smith 提出应推动法律边界、扩大科技生态责任，并考虑云服务商对高风险模型访问的客户识别等措施。这是微软立场与政策倡议，并非已生效法规。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noreferrer">The Official Microsoft Blog</a></div><div class="check">发布：2026.12.08<br>核验：微软官方博客原文</div></div>
+      </article>
+      <article class="item" data-tags="海外 治理">
+        <div class="date">12.05<small>2026 / ANTHROPIC × OPENAI</small></div>
+        <div class="main"><div class="tags"><span class="tag">Anthropic / OpenAI</span><span class="tag">安全治理</span><span class="tag verified">官方原文核验</span></div>
+          <h3><a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noreferrer">Anthropic 与 OpenAI 联合谈 AI 发现的密码学风险</a></h3>
+          <div class="copy"><p><b>背景</b>：更强模型在数学与代码上的进展，也带来对加密系统脆弱性的关注。</p><p><b>内容</b>：Anthropic 公告页收录双方联合声明，提及各自测试未发布模型时发现的密码学弱点，并支持加快后量子标准建设。具体风险细节以声明原文为准。</p></div>
+        </div>
+        <div class="source"><div><div class="source-label">Source channel</div><a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noreferrer">Anthropic 公告页 · 联合声明</a></div><div class="check">发布：2026.12.05<br>交叉：Anthropic 与 OpenAI 公告</div></div>
+      </article>
+    </div>
+    <div class="empty" id="empty">该筛选暂时没有条目。</div>
+  </section>
+  <section class="coverage">
+    <div class="coverage-head"><h2>来源覆盖</h2><p>只展示能定位到公开原文的内容；其余渠道持续监测，未核实不刊发。</p></div>
+    <div class="channels">
+      <div class="channel"><strong>OpenAI</strong><span class="status">● 已核验官方新闻页</span></div>
+      <div class="channel"><strong>Google</strong><span class="status">● 已核验官方博客</span></div>
+      <div class="channel"><strong>Microsoft</strong><span class="status">● 已核验官方博客</span></div>
+      <div class="channel"><strong>Anthropic</strong><span class="status">● 已核验官方公告</span></div>
+      <div class="channel"><strong>百度</strong><span class="status">● 已核验官方新闻 / 文档</span></div>
+      <div class="channel"><strong>腾讯</strong><span class="status">● 官方日志复核</span></div>
+      <div class="channel"><strong>知乎</strong><span class="status pending">○ 暂无可核验原文</span></div>
+      <div class="channel"><strong>微博</strong><span class="status pending">○ 公开页面检索受限</span></div>
+      <div class="channel"><strong>微信公众号</strong><span class="status pending">○ 暂无可核验原文</span></div>
+      <div class="channel"><strong>其他公开渠道</strong><span class="status pending">○ 待接入与复核</span></div>
+    </div>
+  </section>
+  <section class="method">
+    <h2>核验方法</h2>
+    <p>优先引用企业官网、官方产品日志与官方账号原文；产品能力、测试成绩和市场数据均标明为厂商披露，不把宣传性指标写成独立结论。发现转载时回到原始发布方复核。知乎、微博与微信公众号如暂时无法定位并核验原文，会保留在覆盖状态而不进入资讯条目。</p>
+  </section>
+  <footer><span>AI SIGNAL — PUBLIC SOURCE INTELLIGENCE</span><span>预览版 / 静态样例 · 更新时间 2026.12.31</span></footer>
+</div>
+<script>
+const buttons=[...document.querySelectorAll(".filter")],items=[...document.querySelectorAll(".item")],empty=document.getElementById("empty");
+buttons.forEach(button=>button.addEventListener("click",()=>{buttons.forEach(x=>x.classList.remove("active"));button.classList.add("active");const filter=button.dataset.filter;let shown=0;items.forEach(item=>{const visible=filter==="all"||item.dataset.tags.split(" ").includes(filter);item.style.display=visible?"grid":"none";if(visible)shown++});empty.style.display=shown?"none":"block"}));
+</script>
+</body>
+</html>
+
