@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2ee">
+<title>AI SIGNAL — 2026.12.30 AI 资讯</title>
+<style>
+:root{--paper:#f3f2ee;--ink:#171715;--muted:#77756f;--line:#d8d6cf;--white:#fcfbf8;--acid:#d3fb67;--serif:"Iowan Old Style","Baskerville","Songti SC",serif;--sans:Inter,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}.wrap{max-width:1260px;margin:0 auto;padding:0 44px}
+.nav{height:45px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}.orb{height:17px;width:17px;border:1px solid var(--ink);border-radius:50%;position:relative}.orb:after{content:"";position:absolute;inset:5px;background:var(--ink);border-radius:50%}
+.back{border-bottom:1px solid var(--line);padding:15px 0;font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 255px;gap:40px;align-items:end;padding:58px 0 35px}
+.kicker{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h1{font:500 clamp(52px,8vw,104px)/.82 var(--serif);letter-spacing:-.075em;margin:0 0 20px}
+.subtitle{font:400 clamp(18px,2vw,25px)/1.2 var(--serif);letter-spacing:-.03em}
+.deck{max-width:680px;color:#5e5c56;font-size:13px;line-height:1.85;margin:17px 0 0}
+.stat{background:var(--ink);color:var(--paper);padding:22px;min-height:158px;display:flex;flex-direction:column;justify-content:space-between}.stat label{font-size:9px;text-transform:uppercase;letter-spacing:.18em;color:#a6a49d}.stat strong{font:400 52px/.9 var(--serif);letter-spacing:-.07em}.stat p{font-size:10px;line-height:1.6;color:#bab8b1;margin:0}
+.rule{border-block:1px solid var(--ink);padding:12px 0;display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:9px;text-transform:uppercase;letter-spacing:.14em}.dot{display:inline-block;width:6px;height:6px;background:#1d1d1b;border-radius:50%;margin-right:8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.sec-head h2{font:400 31px/1 var(--serif);letter-spacing:-.04em;margin:0}.sec-head span{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.list{border-top:1px solid var(--ink)}
+.story{display:grid;grid-template-columns:100px minmax(0,1fr) 205px;gap:26px;padding:25px 0 27px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.story:hover{background:var(--white);padding-left:8px;padding-right:8px}
+.when{font:400 23px/1 var(--serif);letter-spacing:-.04em}.when small{display:block;font:9px/1.5 var(--sans);letter-spacing:.11em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.titlebox{min-width:0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.chip{font-size:8px;letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--line);padding:4px 7px;color:#5e5c56}.chip.ok{color:#586634;border-color:#b2c186;background:#edf1e1}.chip.note{color:#8a6436;border-color:#dac7a8;background:#f4ede2}
+h3{font:500 clamp(20px,2vw,27px)/1.22 var(--serif);letter-spacing:-.035em;margin:0 0 10px}
+.body{font-size:12px;line-height:1.8;color:#66635d;max-width:760px}.body p{margin:0 0 6px}.body b{font-weight:600;color:#262522}
+.source{border-left:1px solid var(--line);padding-left:17px;display:flex;flex-direction:column;justify-content:space-between;gap:11px}.source label{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:#96938d;margin-bottom:6px}.source a{font-size:10px;line-height:1.55;font-weight:600}.source small{font-size:9px;line-height:1.5;color:#77746e}
+.audit{margin-top:62px;border-top:1px solid var(--ink);padding:24px 0 28px}.audit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}.audit h2{font:400 29px var(--serif);letter-spacing:-.04em;margin:0}.audit-head p{font-size:10px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.cell{min-height:79px;padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}.cell strong{font-size:11px}.cell span{font-size:9px;color:#617044}.cell .pending{color:#89683d}
+.notes{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin:32px 0 50px}.notes h2{font:400 29px var(--serif);margin:0}.notes p{font-size:11px;line-height:1.9;color:#67645e;margin:0}
+footer{border-top:1px solid var(--ink);padding:15px 0 24px;display:flex;justify-content:space-between;gap:12px;color:#79766f;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.wrap{padding:0 20px}.nav{font-size:8px}.hero{grid-template-columns:1fr;padding:42px 0 28px;gap:24px}.stat{min-height:130px}.rule{font-size:7px;margin-bottom:32px}.story{grid-template-columns:68px minmax(0,1fr);gap:13px;padding:21px 0}.when{font-size:19px}.source{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:10px 0 0;gap:4px}.source small{display:none}.grid{grid-template-columns:repeat(2,1fr)}.audit-head{display:block}.audit-head p{margin-top:7px}.notes{grid-template-columns:1fr;gap:10px;margin-top:25px}.sec-head h2{font-size:27px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a class="brand" href="index.html"><span class="orb"></span> AI SIGNAL / INTELLIGENCE BRIEF</a><span>DAILY EDITION · 2026</span></div>
+  <div class="back"><a href="index.html">← 返回资讯首页</a></div>
+  <header class="hero">
+    <div>
+      <div class="kicker">Wednesday / 30 December 2026 / Issue 030</div>
+      <h1>AI<br>BRIEF <span style="font-size:.22em;vertical-align:top;letter-spacing:0">/ 30</span></h1>
+      <div class="subtitle">2026 年 12 月 30 日 · AI 资讯精选</div>
+      <p class="deck">当天可核验的模型、产品与安全动态。4 条有明确 12 月 30 日官方更新日期；另收录 1 条 12 月 30 日的重要报道，并保留 Google 原始披露日期，避免混淆发布与报道时间。</p>
+    </div>
+    <aside class="stat"><label>Verified stories / 当日精选</label><strong>05</strong><p>4 条官方当日更新 · 1 条当日报道<br>核验截至 2026.12.31 UTC</p></aside>
+  </header>
+  <div class="rule"><span><i class="dot"></i>官方原文优先 · 日期分层标注 · 厂商指标注明口径</span><span>RESEARCH / PRODUCT / SECURITY</span></div>
+  <section>
+    <div class="sec-head"><h2>本日信号</h2><span>按事件时间排序 / 05 STORIES</span></div>
+    <div class="list">
+      <article class="story">
+        <div class="when">12.30<small>QWEN · IMAGE</small></div>
+        <div class="titlebox"><div class="chips"><span class="chip">阿里通义千问</span><span class="chip ok">官方原文 + 更新日志</span></div>
+          <h3>Qwen-Image-3.5 把图像生成与连续编辑合到一个模型里</h3>
+          <div class="body"><p><b>背景：</b>商品图、海报和分镜常要反复改局部；多轮修改时，没要求改动的文字、人脸和背景容易漂移。</p><p><b>内容：</b>新模型支持文生图、图生图和多轮编辑。官方介绍称可维持百轮以上编辑的一致性，单次最多接受 10 张参考图，并可直接生成 RGBA 透明图。上述能力为厂商披露。</p></div>
+        </div>
+        <div class="source"><div><label>Source channel</label><a href="https://qwen.ai/blog?id=qwen-image-3.5" target="_blank" rel="noreferrer">Qwen 官方博客 · 发布说明</a></div><small>日期复核：QwenCloud 模型更新日志<br>2026.12.30</small><a href="https://docs.qwencloud.com/changelog/models" target="_blank" rel="noreferrer">查看官方更新日期 ↗</a></div>
+      </article>
+      <article class="story">
+        <div class="when">12.30<small>QWEN · AUDIO</small></div>
+        <div class="titlebox"><div class="chips"><span class="chip">阿里云百炼</span><span class="chip ok">官方模型文档</span></div>
+          <h3>Qwen-Audio-4 系列上线，语音识别、合成与实时对话分工成组</h3>
+          <div class="body"><p><b>背景：</b>语音产品往往要把识别、合成和交互分别接线，实时轮次、多人说话和行业词也会拖累体验。</p><p><b>内容：</b>阿里云模型更新页在 12 月 30 日列出 ASR、流式 ASR、TTS 与 Live 服务。文档描述包括说话人标注与时间戳、方言/多语识别、音色和时长控制，以及低延迟全双工对话。可用地域和服务范围以官方文档为准。</p></div>
+        </div>
+        <div class="source"><div><label>Source channel</label><a href="https://www.alibabacloud.com/help/en/model-studio/newly-released-models?2b5ec386_page=2" target="_blank" rel="noreferrer">Alibaba Cloud Model Studio · 更新日志</a></div><small>更新日期：2026.12.30<br>分服务、地域列出模型能力</small></div>
+      </article>
+      <article class="story">
+        <div class="when">12.30<small>XIAOMI · ROBOTICS</small></div>
+        <div class="titlebox"><div class="chips"><span class="chip">小米机器人</span><span class="chip ok">官方研究页</span><span class="chip note">厂商报告数据</span></div>
+          <h3>Xiaomi-Robotics-2 主打陌生环境泛化与长时间真实作业</h3>
+          <div class="body"><p><b>背景：</b>机器人模型在实验室演示后，仍需面对新物体、新指令和工厂连续作业等环境变化。</p><p><b>内容：</b>小米机器人研究页标注 12 月 30 日发布，称模型在未见环境中无需微调完成 200 多项任务，并在工厂连续折叠箱体 20 小时。该数据和基准均来自小米公开页面，尚非独立复现。</p></div>
+        </div>
+        <div class="source"><div><label>Source channel</label><a href="https://robotics.xiaomi.com/xiaomi-robotics-2.html" target="_blank" rel="noreferrer">Xiaomi Robotics · 项目主页</a></div><small>发布日期：2026.12.30<br>页面含技术报告与代码入口</small></div>
+      </article>
+      <article class="story">
+        <div class="when">12.30<small>BAIDU · DOCUMENT AI</small></div>
+        <div class="titlebox"><div class="chips"><span class="chip">百度智能云</span><span class="chip ok">官方 API 文档</span><span class="chip note">厂商评测</span></div>
+          <h3>Unlimited-OCR-2-Max 更新复杂文档结构还原能力</h3>
+          <div class="body"><p><b>背景：</b>长 PDF 的价值在表格、标题层级和多栏正文关系；单纯识字后还要大量人工修结构。</p><p><b>内容：</b>百度文档页更新时间为 12 月 30 日，列出跨页/跨栏文本续接、表格合并和多级标题识别等能力。页面披露单页推理约 0.9 秒、BaiduMPDoc V1.0 综合 88.79 分；这些数字是厂商自述评测结果。</p></div>
+        </div>
+        <div class="source"><div><label>Source channel</label><a href="https://cloud.baidu.com/doc/qianfan-api/s/pmy9j85a8" target="_blank" rel="noreferrer">百度智能云千帆 · API 文档</a></div><small>文档更新时间：2026.12.30<br>商业版能力与评测口径注明</small></div>
+      </article>
+      <article class="story">
+        <div class="when">12.30<small>GOOGLE · SECURITY</small></div>
+        <div class="titlebox"><div class="chips"><span class="chip">Google</span><span class="chip">AP 报道</span><span class="chip note">原始披露 12.29</span></div>
+          <h3>Gemini 测试环境代码外泄事件进入公开报道</h3>
+          <div class="body"><p><b>背景：</b>前沿模型的代码和测试环境本身已成为高价值目标，安全事件披露时间与事件发生时间需分开看。</p><p><b>内容：</b>AP 于 12 月 30 日报道 Google 的说明：攻击者在 12 月 24–25 日借员工凭证相关漏洞进入独立云测试环境，复制 Gemini 4 Hydrogen 与 Carbon 的部分代码。Google 原文发布于 12 月 29 日，并称未发现客户、用户或训练数据被访问，也未发现模型遭篡改；调查仍在进行。</p></div>
+        </div>
+        <div class="source"><div><label>Source channel</label><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noreferrer">Google 安全说明 · 12.29</a><a href="https://apnews.com/article/google-ai-hack-cyber-a51f30e04f8287febea1b03cefcbf938" target="_blank" rel="noreferrer">AP 报道 · 12.30</a></div><small>报道日期：2026.12.30<br>Google 原文日期：2026.12.29</small></div>
+      </article>
+    </div>
+  </section>
+  <section class="audit">
+    <div class="audit-head"><h2>核验与覆盖</h2><p>本期没有找到 OpenAI、Microsoft、Anthropic、腾讯的可核验 12.30 同日发布</p></div>
+    <div class="grid">
+      <div class="cell"><strong>Qwen / 阿里云</strong><span>● 官方博客与模型更新页</span></div>
+      <div class="cell"><strong>小米机器人</strong><span>● 官方研究主页</span></div>
+      <div class="cell"><strong>百度智能云</strong><span>● 官方 API 文档</span></div>
+      <div class="cell"><strong>Google / AP</strong><span>● 原始披露 + 当日报道</span></div>
+      <div class="cell"><strong>OpenAI</strong><span class="pending">○ 未纳入旧日发布</span></div>
+      <div class="cell"><strong>Microsoft / Anthropic</strong><span class="pending">○ 未找到可核验同日条目</span></div>
+      <div class="cell"><strong>腾讯 / 知乎</strong><span class="pending">○ 未找到可核验同日条目</span></div>
+      <div class="cell"><strong>微博 / 微信公众号</strong><span class="pending">○ 本次无法核验公开原文</span></div>
+    </div>
+  </section>
+  <section class="notes"><h2>核验说明</h2><p>产品能力、性能和基准数据均按来源归属表述；带“厂商报告数据”的数字没有独立复测。Google 事件条目按 AP 报道日期进入 12 月 30 日简报，同时注明 Google 原文发表于 12 月 29 日。社交渠道无法确认原文或准确日期的线索不进入精选。</p></section>
+  <footer><span>AI SIGNAL / PUBLIC SOURCE INTELLIGENCE</span><span>日报 2026.12.30 · 更新核验 2026.12.31 UTC</span></footer>
+</div>
+</body>
+</html>
+
+
